@@ -1,0 +1,6 @@
+# Cache verification — second request is served from cache (<100ms)
+# First warm-up request (slow, ~1s due to time.sleep(1)):
+# time curl -s http://localhost:8080/helloDoc/users
+# Second request (cached, <100ms):
+time curl -s http://localhost:8080/helloDoc/users
+# Expected: response time < 100ms (cached by Redis via fastapi_cache2)

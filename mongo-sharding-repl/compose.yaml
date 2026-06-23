@@ -1,0 +1,87 @@
+name: mongo-sharding-repl
+
+services:
+  configSrv-1:
+    image: mongo:latest
+    command: mongod --configsvr --replSet configSrv --port 27019 --bind_ip_all
+    volumes:
+      - configSrv-1_data:/data/db
+
+  configSrv-2:
+    image: mongo:latest
+    command: mongod --configsvr --replSet configSrv --port 27019 --bind_ip_all
+    volumes:
+      - configSrv-2_data:/data/db
+
+  configSrv-3:
+    image: mongo:latest
+    command: mongod --configsvr --replSet configSrv --port 27019 --bind_ip_all
+    volumes:
+      - configSrv-3_data:/data/db
+
+  shard1-1:
+    image: mongo:latest
+    command: mongod --shardsvr --replSet shard1 --port 27018 --bind_ip_all
+    volumes:
+      - shard1-1_data:/data/db
+
+  shard1-2:
+    image: mongo:latest
+    command: mongod --shardsvr --replSet shard1 --port 27018 --bind_ip_all
+    volumes:
+      - shard1-2_data:/data/db
+
+  shard1-3:
+    image: mongo:latest
+    command: mongod --shardsvr --replSet shard1 --port 27018 --bind_ip_all
+    volumes:
+      - shard1-3_data:/data/db
+
+  shard2-1:
+    image: mongo:latest
+    command: mongod --shardsvr --replSet shard2 --port 27018 --bind_ip_all
+    volumes:
+      - shard2-1_data:/data/db
+
+  shard2-2:
+    image: mongo:latest
+    command: mongod --shardsvr --replSet shard2 --port 27018 --bind_ip_all
+    volumes:
+      - shard2-2_data:/data/db
+
+  shard2-3:
+    image: mongo:latest
+    command: mongod --shardsvr --replSet shard2 --port 27018 --bind_ip_all
+    volumes:
+      - shard2-3_data:/data/db
+
+  mongos:
+    image: mongo:latest
+    command: mongos --configdb configSrv/configSrv-1:27019,configSrv-2:27019,configSrv-3:27019 --port 27017 --bind_ip_all
+    ports:
+      - 27017:27017
+    depends_on:
+      - configSrv-1
+      - configSrv-2
+      - configSrv-3
+
+  pymongo_api:
+    image: kazhem/pymongo_api:1.0.0
+    ports:
+      - 8080:8080
+    environment:
+      MONGODB_URL: "mongodb://mongos:27017"
+      MONGODB_DATABASE_NAME: "somedb"
+    depends_on:
+      - mongos
+
+volumes:
+  configSrv-1_data:
+  configSrv-2_data:
+  configSrv-3_data:
+  shard1-1_data:
+  shard1-2_data:
+  shard1-3_data:
+  shard2-1_data:
+  shard2-2_data:
+  shard2-3_data:
