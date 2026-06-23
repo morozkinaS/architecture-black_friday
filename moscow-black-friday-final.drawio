@@ -1,0 +1,331 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36" version="29.0.3">
+  <diagram name="Final - Moscow Black Friday Architecture" id="final-diagram">
+    <mxGraphModel dx="1042" dy="527" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1550" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ============================================================ -->
+        <!-- LAYER 1 — USERS (y=25-70)                                    -->
+        <!-- ============================================================ -->
+
+        <!-- EU Users -->
+        <mxCell id="final-eu-users" value="EU Users" style="shape=cloud;whiteSpace=wrap;html=1;fontSize=13;fillColor=#FFF9C4;strokeColor=#F9A825;" vertex="1" parent="1">
+          <mxGeometry x="90" y="25" width="130" height="45" as="geometry" />
+        </mxCell>
+
+        <!-- Asia Users -->
+        <mxCell id="final-asia-users" value="Asia Users" style="shape=cloud;whiteSpace=wrap;html=1;fontSize=13;fillColor=#FFF9C4;strokeColor=#F9A825;" vertex="1" parent="1">
+          <mxGeometry x="300" y="25" width="130" height="45" as="geometry" />
+        </mxCell>
+
+        <!-- US Users -->
+        <mxCell id="final-us-users" value="US Users" style="shape=cloud;whiteSpace=wrap;html=1;fontSize=13;fillColor=#FFF9C4;strokeColor=#F9A825;" vertex="1" parent="1">
+          <mxGeometry x="510" y="25" width="130" height="45" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================================ -->
+        <!-- LAYER 2 — CDN & EDGE NODES (y=100-190)                       -->
+        <!-- ============================================================ -->
+
+        <!-- CDN Main Cloud -->
+        <mxCell id="final-cdn-cloud" value="CDN (Content Delivery Network)" style="shape=cloud;whiteSpace=wrap;html=1;fontSize=14;fontStyle=1;fillColor=#E3F2FD;strokeColor=#1565C0;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="45" y="100" width="590" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- Europe CDN Edge -->
+        <mxCell id="final-eu-cdn" value="Europe&lt;br&gt;(eu-cdn)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fontStyle=1;fillColor=#BBDEFB;strokeColor=#1976D2;" vertex="1" parent="1">
+          <mxGeometry x="70" y="135" width="170" height="45" as="geometry" />
+        </mxCell>
+
+        <!-- Asia CDN Edge -->
+        <mxCell id="final-asia-cdn" value="Asia&lt;br&gt;(asia-cdn)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fontStyle=1;fillColor=#BBDEFB;strokeColor=#1976D2;" vertex="1" parent="1">
+          <mxGeometry x="280" y="135" width="170" height="45" as="geometry" />
+        </mxCell>
+
+        <!-- US CDN Edge -->
+        <mxCell id="final-us-cdn" value="US&lt;br&gt;(us-cdn)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fontStyle=1;fillColor=#BBDEFB;strokeColor=#1976D2;" vertex="1" parent="1">
+          <mxGeometry x="490" y="135" width="170" height="45" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================================ -->
+        <!-- LAYER 3 — STATIC CONTENT SERVER (y=230-290)                   -->
+        <!-- ============================================================ -->
+
+        <!-- Static Content Server (Origin) -->
+        <mxCell id="final-static" value="Static Content Server&lt;br&gt;(Origin)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;fontStyle=1;fillColor=#FFECB3;strokeColor=#E65100;" vertex="1" parent="1">
+          <mxGeometry x="55" y="230" width="560" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================================ -->
+        <!-- LAYER 4 — NGINX API GATEWAY (y=325-385)                      -->
+        <!-- ============================================================ -->
+
+        <!-- Nginx API Gateway -->
+        <mxCell id="final-nginx" value="Nginx API Gateway" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;fontStyle=1;strokeColor=#0077B5;fillColor=#E8F4FD;" vertex="1" parent="1">
+          <mxGeometry x="260" y="325" width="200" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================================ -->
+        <!-- LAYER 5 — CONSUL + PYMONGO-API + MONGOS (y=415-570)          -->
+        <!-- ============================================================ -->
+
+        <!-- Consul (Service Discovery) -->
+        <mxCell id="final-consul" value="Consul&lt;br&gt;(Service Discovery)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;fontStyle=1;strokeColor=#8B008B;fillColor=#F3E5F5;" vertex="1" parent="1">
+          <mxGeometry x="45" y="415" width="150" height="200" as="geometry" />
+        </mxCell>
+
+        <!-- pymongo-api-1 -->
+        <mxCell id="final-p1" value="pymongo-api-1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fontStyle=0;strokeColor=#2E7D32;fillColor=#E8F5E9;" vertex="1" parent="1">
+          <mxGeometry x="250" y="415" width="180" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- pymongo-api-2 -->
+        <mxCell id="final-p2" value="pymongo-api-2" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fontStyle=0;strokeColor=#2E7D32;fillColor=#E8F5E9;" vertex="1" parent="1">
+          <mxGeometry x="250" y="475" width="180" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- pymongo-api-3 -->
+        <mxCell id="final-p3" value="pymongo-api-3" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fontStyle=0;strokeColor=#2E7D32;fillColor=#E8F5E9;" vertex="1" parent="1">
+          <mxGeometry x="250" y="535" width="180" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- mongos router -->
+        <mxCell id="final-mongos" value="mongos" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;strokeColor=default;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=13;fontColor=default;fillColor=default;" vertex="1" parent="1">
+          <mxGeometry x="500" y="435" width="75" height="85" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================================ -->
+        <!-- LAYER 6 — CONFIGSRV (CSRS) + REDIS (y=570-705)                -->
+        <!-- ============================================================ -->
+
+        <!-- configSrv CSRS group -->
+        <mxCell id="final-configsrv-group" value="" style="group" vertex="1" connectable="0" parent="1">
+          <mxGeometry x="490" y="570" width="195" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="final-configsrv-bg" value="" style="whiteSpace=wrap;html=1;imageAspect=0;connectable=1;expand=1;fillColor=#FAFAFA;strokeColor=#666666;" vertex="1" parent="final-configsrv-group">
+          <mxGeometry y="30" width="191" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="final-configsrv-1" value="configSrv-1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fontSize=10;" vertex="1" parent="final-configsrv-group">
+          <mxGeometry x="10" y="50" width="50" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="final-configsrv-2" value="configSrv-2" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fontSize=10;" vertex="1" parent="final-configsrv-group">
+          <mxGeometry x="72" y="50" width="50" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="final-configsrv-3" value="configSrv-3" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fontSize=10;" vertex="1" parent="final-configsrv-group">
+          <mxGeometry x="134" y="50" width="50" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="final-configsrv-label" value="&lt;font style=&quot;font-size: 13px;&quot;&gt;configSrv (CSRS)&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" vertex="1" parent="final-configsrv-group">
+          <mxGeometry y="30" width="195" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Redis cache -->
+        <mxCell id="final-redis" value="redis" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;" vertex="1" parent="1">
+          <mxGeometry x="275" y="610" width="65" height="75" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================================ -->
+        <!-- LAYER 7 — REPLICA SETS (y=680-870)                            -->
+        <!-- ============================================================ -->
+
+        <!-- Replica Set 1 group -->
+        <mxCell id="final-rs1-group" value="" style="group" vertex="1" connectable="0" parent="1">
+          <mxGeometry x="690" y="680" width="260" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="final-rs1-bg" value="" style="whiteSpace=wrap;html=1;imageAspect=0;connectable=1;expand=1;" vertex="1" parent="final-rs1-group">
+          <mxGeometry y="30" width="256" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="final-rs1-1" value="shard1-1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;" vertex="1" parent="final-rs1-group">
+          <mxGeometry x="15" y="65" width="60" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="final-rs1-2" value="shard1-2" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;" vertex="1" parent="final-rs1-group">
+          <mxGeometry x="90" y="65" width="60" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="final-rs1-3" value="shard1-3" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;" vertex="1" parent="final-rs1-group">
+          <mxGeometry x="165" y="65" width="60" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="final-rs1-label" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;Replica Set 1&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" vertex="1" parent="final-rs1-group">
+          <mxGeometry y="30" width="260" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Replica Set 2 group -->
+        <mxCell id="final-rs2-group" value="" style="group" vertex="1" connectable="0" parent="1">
+          <mxGeometry x="980" y="680" width="260" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="final-rs2-bg" value="" style="whiteSpace=wrap;html=1;imageAspect=0;connectable=1;expand=1;" vertex="1" parent="final-rs2-group">
+          <mxGeometry y="30" width="256" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="final-rs2-1" value="shard2-1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;" vertex="1" parent="final-rs2-group">
+          <mxGeometry x="15" y="65" width="60" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="final-rs2-2" value="shard2-2" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;" vertex="1" parent="final-rs2-group">
+          <mxGeometry x="90" y="65" width="60" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="final-rs2-3" value="shard2-3" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;" vertex="1" parent="final-rs2-group">
+          <mxGeometry x="165" y="65" width="60" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="final-rs2-label" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;Replica Set 2&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" vertex="1" parent="final-rs2-group">
+          <mxGeometry y="30" width="260" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================================ -->
+        <!-- EDGES — Layer 1→2: Users → CDN                                -->
+        <!-- ============================================================ -->
+
+        <!-- 1. EU Users → Europe CDN -->
+        <mxCell id="final-e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="final-eu-users" target="final-eu-cdn">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 2. Asia Users → Asia CDN -->
+        <mxCell id="final-e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="final-asia-users" target="final-asia-cdn">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 3. US Users → US CDN -->
+        <mxCell id="final-e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="final-us-users" target="final-us-cdn">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================================ -->
+        <!-- EDGES — Layer 2→3: CDN → Static Content (origin fetch)        -->
+        <!-- ============================================================ -->
+
+        <!-- 4. Europe CDN → Static -->
+        <mxCell id="final-e4" value="origin fetch" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.18;entryY=0;entryDx=0;entryDy=0;fontSize=10;" edge="1" parent="1" source="final-eu-cdn" target="final-static">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 5. Asia CDN → Static -->
+        <mxCell id="final-e5" value="origin fetch" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=10;" edge="1" parent="1" source="final-asia-cdn" target="final-static">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 6. US CDN → Static -->
+        <mxCell id="final-e6" value="origin fetch" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.82;entryY=0;entryDx=0;entryDy=0;fontSize=10;" edge="1" parent="1" source="final-us-cdn" target="final-static">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================================ -->
+        <!-- EDGES — Layer 3→4: Static Content → Nginx                      -->
+        <!-- ============================================================ -->
+
+        <!-- 7. Static Content → Nginx API Gateway -->
+        <mxCell id="final-e7" value="API requests" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=10;" edge="1" parent="1" source="final-static" target="final-nginx">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================================ -->
+        <!-- EDGES — Layer 1→4: Users → Nginx (API requests)                -->
+        <!-- ============================================================ -->
+
+        <!-- 8. Asia Users → Nginx (representative user→API arrow) -->
+        <mxCell id="final-e8" value="API requests" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=10;" edge="1" parent="1" source="final-asia-users" target="final-nginx">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="365" y="210" as="point" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ============================================================ -->
+        <!-- EDGES — Layer 4→5: Nginx → pymongo-api                        -->
+        <!-- ============================================================ -->
+
+        <!-- 9. Nginx → pymongo-api-1 (straight down) -->
+        <mxCell id="final-e9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="final-nginx" target="final-p1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 10. Nginx → pymongo-api-2 (routed around right side) -->
+        <mxCell id="final-e10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="final-nginx" target="final-p2">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="485" y="355" as="point" />
+            <mxPoint x="485" y="500" as="point" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 11. Nginx → pymongo-api-3 (routed around right side) -->
+        <mxCell id="final-e11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="final-nginx" target="final-p3">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="485" y="355" as="point" />
+            <mxPoint x="485" y="560" as="point" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ============================================================ -->
+        <!-- EDGES — Layer 5→5: pymongo-api → mongos                       -->
+        <!-- ============================================================ -->
+
+        <!-- 12. pymongo-api-1 → mongos -->
+        <mxCell id="final-e12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" edge="1" parent="1" source="final-p1" target="final-mongos">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 13. pymongo-api-2 → mongos -->
+        <mxCell id="final-e13" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="final-p2" target="final-mongos">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 14. pymongo-api-3 → mongos -->
+        <mxCell id="final-e14" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;" edge="1" parent="1" source="final-p3" target="final-mongos">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================================ -->
+        <!-- EDGES — pymongo-api-3 → Redis (cache)                         -->
+        <!-- ============================================================ -->
+
+        <!-- 15. pymongo-api-3 → Redis -->
+        <mxCell id="final-e15" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="final-p3" target="final-redis">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================================ -->
+        <!-- EDGES — Consul ↔ pymongo-api (register / health)              -->
+        <!-- ============================================================ -->
+
+        <!-- 16. Consul → pymongo-api-1 -->
+        <mxCell id="final-e16" value="register / health" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=10;" edge="1" parent="1" source="final-consul" target="final-p1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 17. Consul → pymongo-api-2 -->
+        <mxCell id="final-e17" value="register / health" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=10;" edge="1" parent="1" source="final-consul" target="final-p2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 18. Consul → pymongo-api-3 -->
+        <mxCell id="final-e18" value="register / health" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=10;" edge="1" parent="1" source="final-consul" target="final-p3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================================ -->
+        <!-- EDGES — mongos → configSrv (metadata)                         -->
+        <!-- ============================================================ -->
+
+        <!-- 19. mongos → configSrv -->
+        <mxCell id="final-e19" value="metadata" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=10;" edge="1" parent="1" source="final-mongos" target="final-configsrv-bg">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================================ -->
+        <!-- EDGES — mongos → Replica Sets (read/write)                    -->
+        <!-- ============================================================ -->
+
+        <!-- 20. mongos → Replica Set 1 -->
+        <mxCell id="final-e20" value="read/write" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=10;" edge="1" parent="1" source="final-mongos" target="final-rs1-bg">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="685" y="452" as="point" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 21. mongos → Replica Set 2 -->
+        <mxCell id="final-e21" value="read/write" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=10;" edge="1" parent="1" source="final-mongos" target="final-rs2-bg">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="685" y="490" as="point" />
+          </mxGeometry>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
